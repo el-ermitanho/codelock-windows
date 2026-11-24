@@ -60,6 +60,14 @@ Desarrollo práctico** y **Nivel 3 Profundización**. «De dónde sale» indica 
 («Programación desde cero · Cap. 13 Persistencia y SQL seguro») y, cuando aplica, enlaza la
 documentación oficial de Python o Git. Es el mismo archivo que trae CodeLock para Android.
 
+### Banco «Pruebas de software desde cero»
+
+`preguntas\pruebas-desde-cero.json`: 126 preguntas del libro *Pruebas de software desde cero*
+(5 o 6 por cada uno de los 24 capítulos), en tres temas: **Nivel 1 Fundamentos**, **Nivel 2
+Automatización** y **Nivel 3 Profundización**. «De dónde sale» indica el capítulo
+(«Pruebas desde cero · Cap. 15 Cobertura y mutación») y, cuando aplica, enlaza la documentación
+oficial (pytest, Playwright, Maestro, OWASP, WCAG, AWS CDK…). Es el mismo archivo que trae CodeLock para Android.
+
 ## Dónde guarda las cosas
 
 | Qué | Dónde |
@@ -78,7 +86,7 @@ Si cambias el código en `src\`, la próxima vez que abras CodeLock se vuelve a 
 | `src/Ventana.cs` | La ventana de la pregunta (duotono azul noche + durazno). |
 | `src/App.cs` | Ícono y menú, temporizador, aviso de desbloqueo, "no molestar", guardado. |
 | `src/Program.cs` | Punto de entrada del `.exe`. |
-| `tests/CoreTests.cs` | Pruebas del núcleo (233 comprobaciones). |
+| `tests/CoreTests.cs` | Pruebas del núcleo (251 comprobaciones). |
 | `CodeLock.ps1` | Compila si hace falta y abre el programa. |
 | `assets/codelock.ico` | Ícono del arcano V · El Hierofante (programa, bandeja, ventana y acceso directo). |
 
@@ -92,4 +100,4 @@ $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 
 ## Estado
 
-Primera versión (4 nov 2026). Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. En Linux con Mono: compila como C# 5 y las 247 pruebas del núcleo pasan (incluye el banco del libro).
+Primera versión (4 nov 2026). Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).

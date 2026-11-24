@@ -61,7 +61,14 @@ static class CoreTests
         Check(libro.Select(p => p.Categoria).Distinct().Count() == 3, "el libro tiene 3 niveles");
         Check(libro.All(p => p.Fuente.StartsWith("Programación desde cero · Cap. ")), "cada pregunta del libro cita su capítulo");
         Check(libro.All(p => p.FuenteUrl == null || Enlaces.EsWeb(p.FuenteUrl)), "los enlaces del libro son web");
-        Check(todas.Count == 152, "en total 152 preguntas: " + todas.Count);
+
+        // --- banco del libro «Pruebas de software desde cero» ---
+        var pruebas = todas.Where(p => p.Archivo == "pruebas-desde-cero.json").ToList();
+        Check(pruebas.Count == 126, "el libro de pruebas aporta 126 preguntas: " + pruebas.Count);
+        Check(pruebas.Select(p => p.Categoria).Distinct().Count() == 3, "el libro de pruebas tiene 3 niveles");
+        Check(pruebas.All(p => p.Fuente.StartsWith("Pruebas desde cero · Cap. ")), "cada pregunta de pruebas cita su capítulo");
+        Check(pruebas.All(p => p.FuenteUrl == null || Enlaces.EsWeb(p.FuenteUrl)), "los enlaces del libro de pruebas son web");
+        Check(todas.Count == 278, "en total 278 preguntas: " + todas.Count);
 
         // duplicados entre archivos se ignoran
         var tmp = Path.Combine(Path.GetTempPath(), "codelock-test-" + Guid.NewGuid().ToString("N"));
