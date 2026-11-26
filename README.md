@@ -2,7 +2,7 @@
 
 <p align="center"><img src="docs/carta.svg" alt="V · El Hierofante (rama Windows)" width="180"></p>
 
-App hermana de [CodeLock para Android](https://github.com/davidsant7e/codelock-android): cada cierto tiempo, y al desbloquear Windows, aparece una pregunta de programación. Usa el **mismo banco de preguntas** y las **mismas reglas** que la app del celular.
+App hermana de [CodeLock para Android](https://github.com/el-ermitanho/codelock-android): cada cierto tiempo, y al desbloquear Windows, aparece una pregunta de programación. Usa el **mismo banco de preguntas** y las **mismas reglas** que la app del celular.
 
 ## Qué hace
 
