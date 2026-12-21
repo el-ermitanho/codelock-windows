@@ -9,7 +9,7 @@ param([switch]$Consola)
 
 $ErrorActionPreference = "Stop"
 
-$fuentes = @("Core.cs", "Ventana.cs", "App.cs", "Program.cs") | ForEach-Object { Join-Path $PSScriptRoot "src\$_" }
+$fuentes = @("ArcanosColores.cs", "Core.cs", "Ventana.cs", "App.cs", "Program.cs") | ForEach-Object { Join-Path $PSScriptRoot "src\$_" }
 $preguntas = Join-Path $PSScriptRoot "preguntas"
 $icono = Join-Path $PSScriptRoot "assets\codelock.ico"
 $bin = Join-Path $env:LOCALAPPDATA "CodeLock"
