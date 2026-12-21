@@ -1,10 +1,13 @@
-﻿// Ventana de la pregunta, en el estilo duotono de los Arcanos (azul noche + durazno).
+﻿// Ventana de la pregunta, con los colores y letras de Arcanos UI
+// (claro u oscuro según el tema de Windows).
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using Arcanos.UI;
+using Microsoft.Win32;
 
 namespace CodeLock
 {
@@ -12,12 +15,6 @@ namespace CodeLock
 
     public class VentanaPregunta : Form
     {
-        public static readonly Color Noche = Color.FromArgb(0x1f, 0x2a, 0x5c);
-        public static readonly Color NocheClara = Color.FromArgb(0x2b, 0x38, 0x73);
-        public static readonly Color Durazno = Color.FromArgb(0xf4, 0xa5, 0x82);
-        public static readonly Color Crema = Color.FromArgb(0xfb, 0xe9, 0xdf);
-        public static readonly Color Error = Color.FromArgb(0x9e, 0x3b, 0x4f);
-
         const int Ancho = 560;
 
         readonly Pregunta pregunta;
@@ -48,11 +45,11 @@ namespace CodeLock
             TopMost = true;
             ShowInTaskbar = true;
             KeyPreview = true;
-            BackColor = Noche;
-            ForeColor = Color.White;
-            Font = new Font("Segoe UI", 10.5f);
+            BackColor = Paleta.Fondo;
+            ForeColor = Paleta.Tinta;
+            Font = Paleta.Fuente(ArcanosTipos.Cuerpo);
             AutoScaleMode = AutoScaleMode.Dpi;
-            Padding = new Padding(24, 20, 24, 20);
+            Padding = new Padding(ArcanosEspacios.Esp6, ArcanosEspacios.Esp6, ArcanosEspacios.Esp6, ArcanosEspacios.Esp6);
 
             var panel = new FlowLayoutPanel
             {
@@ -61,12 +58,12 @@ namespace CodeLock
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Dock = DockStyle.Fill,
-                BackColor = Noche,
+                BackColor = Paleta.Fondo,
             };
 
-            panel.Controls.Add(Etiqueta("V · CODELOCK   ·   " + p.Categoria.ToUpperInvariant() + "   ·   " + contador,
-                new Font("Segoe UI", 8.5f, FontStyle.Bold), Durazno, new Padding(0, 0, 0, 10)));
-            panel.Controls.Add(Etiqueta(p.Enunciado, new Font("Segoe UI", 14f), Color.White, new Padding(0, 0, 0, 14)));
+            panel.Controls.Add(Etiqueta("V · CodeLock   ·   " + p.Categoria + "   ·   " + contador,
+                Paleta.Fuente(ArcanosTipos.Etiqueta), Paleta.AcentoTexto, new Padding(0, 0, 0, ArcanosEspacios.Esp3)));
+            panel.Controls.Add(Etiqueta(p.Enunciado, Paleta.Fuente(ArcanosTipos.TituloSeccion), Paleta.Tinta, new Padding(0, 0, 0, ArcanosEspacios.Esp4)));
 
             for (int i = 0; i < p.Opciones.Count; i++)
             {
@@ -76,26 +73,26 @@ namespace CodeLock
                     Text = (i + 1) + "   " + p.Opciones[i],
                     TextAlign = ContentAlignment.MiddleLeft,
                     FlatStyle = FlatStyle.Flat,
-                    BackColor = NocheClara,
-                    ForeColor = Color.White,
+                    BackColor = Paleta.Superficie,
+                    ForeColor = Paleta.Tinta,
                     Width = Ancho,
-                    Margin = new Padding(0, 0, 0, 8),
-                    Padding = new Padding(10, 6, 10, 6),
+                    Margin = new Padding(0, 0, 0, ArcanosEspacios.Esp2),
+                    Padding = new Padding(ArcanosEspacios.Esp3, 6, ArcanosEspacios.Esp3, 6),
                     Cursor = Cursors.Hand,
                     UseMnemonic = false,
                     TabStop = true,
                 };
-                b.FlatAppearance.BorderColor = Durazno;
+                b.FlatAppearance.BorderColor = Paleta.BordeControl;
                 b.FlatAppearance.BorderSize = 1;
-                b.FlatAppearance.MouseOverBackColor = Color.FromArgb(0x3a, 0x48, 0x8a);
-                b.Height = Math.Max(40, TextRenderer.MeasureText(b.Text, Font, new Size(Ancho - 40, 0), TextFormatFlags.WordBreak).Height + 18);
+                b.FlatAppearance.MouseOverBackColor = Paleta.SuperficieAlta;
+                b.Height = Math.Max(ArcanosTamanos.ToqueMin, TextRenderer.MeasureText(b.Text, Font, new Size(Ancho - 40, 0), TextFormatFlags.WordBreak).Height + 18);
                 b.Click += delegate { Responder(indice); };
                 botones.Add(b);
                 panel.Controls.Add(b);
             }
 
-            lblResultado = Etiqueta("", new Font("Segoe UI", 11f, FontStyle.Bold), Durazno, new Padding(0, 8, 0, 4));
-            lblExplicacion = Etiqueta("", Font, Crema, new Padding(0, 0, 0, 8));
+            lblResultado = Etiqueta("", Paleta.Fuente(ArcanosTipos.CuerpoFuerte), Paleta.AcentoTexto, new Padding(0, ArcanosEspacios.Esp2, 0, ArcanosEspacios.Esp1));
+            lblExplicacion = Etiqueta("", Font, Paleta.Tinta, new Padding(0, 0, 0, ArcanosEspacios.Esp2));
             lblResultado.Visible = false;
             lblExplicacion.Visible = false;
             panel.Controls.Add(lblResultado);
@@ -103,12 +100,12 @@ namespace CodeLock
 
             // "De dónde sale": fuente + archivo, y botón para abrir la documentación.
             var fuente = p.Fuente.Length > 0 ? p.Fuente : "Sin fuente guardada";
-            lblFuente = Etiqueta("DE DÓNDE SALE:  " + fuente + "   ·   " + p.Archivo,
-                new Font("Segoe UI", 9f), Durazno, new Padding(0, 2, 0, 6));
+            lblFuente = Etiqueta("De dónde sale:  " + fuente + "   ·   " + p.Archivo,
+                Paleta.Fuente(ArcanosTipos.Secundario), Paleta.TintaTenue, new Padding(0, 2, 0, ArcanosEspacios.Esp2));
             lblFuente.Visible = false;
             panel.Controls.Add(lblFuente);
             btnDocumentacion = Boton(Enlaces.EsWeb(p.FuenteUrl) ? "Ver documentación  (D)" : "Buscar en la web  (D)", false);
-            btnDocumentacion.Margin = new Padding(0, 0, 0, 6);
+            btnDocumentacion.Margin = new Padding(0, 0, 0, ArcanosEspacios.Esp2);
             btnDocumentacion.Click += delegate { AbrirDocumentacion(); };
             btnDocumentacion.Visible = false;
             panel.Controls.Add(btnDocumentacion);
@@ -119,8 +116,8 @@ namespace CodeLock
                 AutoSize = true,
                 Width = Ancho,
                 MinimumSize = new Size(Ancho, 0),
-                Margin = new Padding(0, 6, 0, 0),
-                BackColor = Noche,
+                Margin = new Padding(0, ArcanosEspacios.Esp2, 0, 0),
+                BackColor = Paleta.Fondo,
             };
             btnCerrar = Boton("Cerrar  (Esc)", false);
             btnCerrar.Click += delegate { Close(); };
@@ -195,12 +192,15 @@ namespace CodeLock
                 b.Cursor = Cursors.Default;
                 if (i == pregunta.Correcta)
                 {
-                    b.BackColor = Durazno;
-                    b.ForeColor = Noche;
+                    b.BackColor = Paleta.Primario;
+                    b.ForeColor = Paleta.SobrePrimario;
+                    b.FlatAppearance.BorderColor = Paleta.Primario;
                 }
                 else if (i == indice)
                 {
-                    b.BackColor = Error;
+                    b.BackColor = Paleta.ContenedorError;
+                    b.ForeColor = Paleta.SobreContenedorError;
+                    b.FlatAppearance.BorderColor = Paleta.Error;
                 }
                 // Botones deshabilitados: Windows los pinta en gris; los repintamos con sus colores.
                 b.Paint += PintarBotonFijo;
@@ -208,6 +208,7 @@ namespace CodeLock
             }
             lblResultado.Text = noSe ? "No pasa nada: la respuesta es la " + (pregunta.Correcta + 1) + ". Volverá pronto."
                 : bien ? "✓  ¡Correcto!" : "✗  No era esa. La correcta: " + (pregunta.Correcta + 1) + ".";
+            lblResultado.ForeColor = noSe ? Paleta.AcentoTexto : bien ? Paleta.Exito : Paleta.Error;
             lblResultado.Visible = true;
             if (pregunta.Explicacion.Length > 0)
             {
@@ -242,7 +243,7 @@ namespace CodeLock
         {
             var b = (Button)sender;
             using (var fondo = new SolidBrush(b.BackColor))
-            using (var borde = new Pen(Durazno))
+            using (var borde = new Pen(b.FlatAppearance.BorderColor))
             {
                 e.Graphics.FillRectangle(fondo, b.ClientRectangle);
                 e.Graphics.DrawRectangle(borde, 0, 0, b.Width - 1, b.Height - 1);
@@ -266,7 +267,7 @@ namespace CodeLock
                 Text = texto,
                 Font = fuente,
                 ForeColor = color,
-                BackColor = Noche,
+                BackColor = Paleta.Fondo,
                 AutoSize = true,
                 MaximumSize = new Size(Ancho, 0),
                 Margin = margen,
@@ -281,14 +282,62 @@ namespace CodeLock
                 Text = texto,
                 AutoSize = true,
                 FlatStyle = FlatStyle.Flat,
-                BackColor = principal ? Durazno : Noche,
-                ForeColor = principal ? Noche : Durazno,
-                Padding = new Padding(10, 4, 10, 4),
-                Margin = new Padding(8, 0, 0, 0),
+                Font = Paleta.Fuente(ArcanosTipos.Etiqueta),
+                BackColor = principal ? Paleta.Primario : Paleta.Fondo,
+                ForeColor = principal ? Paleta.SobrePrimario : Paleta.AcentoTexto,
+                Padding = new Padding(ArcanosEspacios.Esp2, 4, ArcanosEspacios.Esp2, 4),
+                Margin = new Padding(ArcanosEspacios.Esp2, 0, 0, 0),
                 Cursor = Cursors.Hand,
             };
-            b.FlatAppearance.BorderColor = Durazno;
+            b.FlatAppearance.BorderColor = principal ? Paleta.Primario : Paleta.BordeControl;
             return b;
+        }
+    }
+
+    /// <summary>Colores de Arcanos UI según el tema de Windows (claro u oscuro) y letras con respaldo.</summary>
+    static class Paleta
+    {
+        public static readonly bool Oscuro = WindowsOscuro();
+        public static readonly Color Fondo = Oscuro ? ArcanosColores.Oscuro.Fondo : ArcanosColores.Claro.Fondo;
+        public static readonly Color Superficie = Oscuro ? ArcanosColores.Oscuro.Superficie : ArcanosColores.Claro.Superficie;
+        public static readonly Color SuperficieAlta = Oscuro ? ArcanosColores.Oscuro.SuperficieAlta : ArcanosColores.Claro.SuperficieAlta;
+        public static readonly Color BordeControl = Oscuro ? ArcanosColores.Oscuro.BordeControl : ArcanosColores.Claro.BordeControl;
+        public static readonly Color Tinta = Oscuro ? ArcanosColores.Oscuro.Tinta : ArcanosColores.Claro.Tinta;
+        public static readonly Color TintaTenue = Oscuro ? ArcanosColores.Oscuro.TintaTenue : ArcanosColores.Claro.TintaTenue;
+        public static readonly Color Primario = Oscuro ? ArcanosColores.Oscuro.Primario : ArcanosColores.Claro.Primario;
+        public static readonly Color SobrePrimario = Oscuro ? ArcanosColores.Oscuro.SobrePrimario : ArcanosColores.Claro.SobrePrimario;
+        public static readonly Color AcentoTexto = Oscuro ? ArcanosColores.Oscuro.AcentoTexto : ArcanosColores.Claro.AcentoTexto;
+        public static readonly Color ContenedorAcento = Oscuro ? ArcanosColores.Oscuro.ContenedorAcento : ArcanosColores.Claro.ContenedorAcento;
+        public static readonly Color SobreContenedorAcento = Oscuro ? ArcanosColores.Oscuro.SobreContenedorAcento : ArcanosColores.Claro.SobreContenedorAcento;
+        public static readonly Color ContenedorError = Oscuro ? ArcanosColores.Oscuro.ContenedorError : ArcanosColores.Claro.ContenedorError;
+        public static readonly Color SobreContenedorError = Oscuro ? ArcanosColores.Oscuro.SobreContenedorError : ArcanosColores.Claro.SobreContenedorError;
+        public static readonly Color Error = Oscuro ? ArcanosColores.Oscuro.Error : ArcanosColores.Claro.Error;
+        public static readonly Color Exito = Oscuro ? ArcanosColores.Oscuro.Exito : ArcanosColores.Claro.Exito;
+
+        /// <summary>La letra del estilo; si su familia no está instalada (Windows 10 sin Segoe UI Variable), Segoe UI.</summary>
+        public static Font Fuente(ArcanosEstilo estilo)
+        {
+            var familia = Instalada(estilo.Familia) ? estilo.Familia : "Segoe UI";
+            return new Font(familia, estilo.TamanoPt, estilo.Negrita ? FontStyle.Bold : FontStyle.Regular);
+        }
+
+        static bool Instalada(string familia)
+        {
+            try { using (new FontFamily(familia)) return true; }
+            catch (ArgumentException) { return false; }
+        }
+
+        static bool WindowsOscuro()
+        {
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"))
+                {
+                    var v = k == null ? null : k.GetValue("AppsUseLightTheme");
+                    return v is int && (int)v == 0;
+                }
+            }
+            catch (Exception) { return false; }
         }
     }
 }

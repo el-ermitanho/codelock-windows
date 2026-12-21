@@ -360,8 +360,8 @@ namespace CodeLock
         {
             using (var bmp = new Bitmap(32, 32))
             using (var g = Graphics.FromImage(bmp))
-            using (var fondo = new SolidBrush(VentanaPregunta.Noche))
-            using (var trazo = new Pen(VentanaPregunta.Durazno, 3f))
+            using (var fondo = new SolidBrush(Arcanos.UI.ArcanosColores.Claro.Noche))
+            using (var trazo = new Pen(Arcanos.UI.ArcanosColores.Claro.Durazno, 3f))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.Clear(Color.Transparent);
