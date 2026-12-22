@@ -1,0 +1,42 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        # Windows PowerShell 5.1, el mismo que usan los .bat
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Pruebas del núcleo
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /codepage:65001 "/out:$env:RUNNER_TEMP\CoreTests.exe" /r:System.Runtime.Serialization.dll /r:System.Core.dll src\Core.cs tests\CoreTests.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:RUNNER_TEMP\CoreTests.exe" preguntas
+          exit $LASTEXITCODE
+
+      # Con el mismo script que usa el usuario: también detecta un .cs que falte en su lista.
+      - name: Compilar la app con CodeLock.ps1
+        run: |
+          .\CodeLock.ps1 -Consola
+          if (-not (Test-Path "$env:LOCALAPPDATA\CodeLock\CodeLock.exe")) { throw "No se generó CodeLock.exe" }
+          Get-Process -Name CodeLock -ErrorAction SilentlyContinue | Stop-Process -Force
