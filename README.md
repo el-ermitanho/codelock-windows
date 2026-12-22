@@ -100,6 +100,8 @@ $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 & $env:TEMP\CoreTests.exe preguntas
 ```
 
+En GitHub, `.github/workflows/pruebas.yml` corre estas pruebas y compila la app en cada PR y en cada cambio de `main`.
+
 ## Estado
 
 Primera versión (4 nov 2026). Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. Desde el 20 dic 2026 la ventana usa Arcanos UI, en claro y oscuro. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).
