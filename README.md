@@ -20,7 +20,7 @@ No instala nada: lo compila el compilador de C# que ya trae Windows (.NET Framew
 
 ## Instalar
 
-1. Descomprime en `C:\Git\codelock-windows`.
+1. Descarga `codelock-windows.zip` de la [última versión](https://github.com/el-ermitanho/codelock-windows/releases/latest) y descomprímelo en `C:\Git` (queda en `C:\Git\codelock-windows`).
 2. Doble clic en **`Probar.bat`**: compila, abre CodeLock y muestra si hubo errores. Doble clic en el ícono de las llaves para ver una pregunta.
 3. Si todo va bien, doble clic en **`Instalar.bat`**: desde ahí arranca solo al iniciar sesión.
 
@@ -104,4 +104,8 @@ En GitHub, `.github/workflows/pruebas.yml` corre estas pruebas y compila la app 
 
 ## Estado
 
-Primera versión (4 nov 2026). Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. Desde el 20 dic 2026 la ventana usa Arcanos UI, en claro y oscuro. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).
+**v1.1.0** (22 dic 2026). Primera versión: 4 nov 2026. Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. Desde el 20 dic 2026 la ventana usa Arcanos UI, en claro y oscuro. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).
+
+## Licencia
+
+[MIT](LICENSE).
