@@ -1,5 +1,5 @@
 ﻿// Ventana de la pregunta, con los colores y letras de Arcanos UI
-// (claro u oscuro según el tema de Windows).
+// (claro u oscuro según el tema de Windows; si cambia, la ventana abierta se repinta).
 
 using System;
 using System.Collections.Generic;
@@ -27,6 +27,8 @@ namespace CodeLock
         readonly Button btnSaltar;
         readonly Button btnOtra;
         readonly Button btnCerrar;
+        /// <summary>Todo lo que pone colores, en orden: se repite cuando cambia el tema de Windows.</summary>
+        readonly List<Action> pinturas = new List<Action>();
         bool respondida;
 
         /// <summary>Se llama una sola vez con el resultado (saltada si se cierra sin responder).</summary>
@@ -36,6 +38,7 @@ namespace CodeLock
 
         public VentanaPregunta(Pregunta p, string contador)
         {
+            Paleta.Actualizar();
             pregunta = p;
             Text = "CodeLock";
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -45,8 +48,7 @@ namespace CodeLock
             TopMost = true;
             ShowInTaskbar = true;
             KeyPreview = true;
-            BackColor = Paleta.Fondo;
-            ForeColor = Paleta.Tinta;
+            Pintar(delegate { BackColor = Paleta.Fondo; ForeColor = Paleta.Tinta; });
             Font = Paleta.Fuente(ArcanosTipos.Cuerpo);
             AutoScaleMode = AutoScaleMode.Dpi;
             Padding = new Padding(ArcanosEspacios.Esp6, ArcanosEspacios.Esp6, ArcanosEspacios.Esp6, ArcanosEspacios.Esp6);
@@ -58,12 +60,12 @@ namespace CodeLock
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Dock = DockStyle.Fill,
-                BackColor = Paleta.Fondo,
             };
+            Pintar(delegate { panel.BackColor = Paleta.Fondo; });
 
             panel.Controls.Add(Etiqueta("V · CodeLock   ·   " + p.Categoria + "   ·   " + contador,
-                Paleta.Fuente(ArcanosTipos.Etiqueta), Paleta.AcentoTexto, new Padding(0, 0, 0, ArcanosEspacios.Esp3)));
-            panel.Controls.Add(Etiqueta(p.Enunciado, Paleta.Fuente(ArcanosTipos.TituloSeccion), Paleta.Tinta, new Padding(0, 0, 0, ArcanosEspacios.Esp4)));
+                Paleta.Fuente(ArcanosTipos.Etiqueta), () => Paleta.AcentoTexto, new Padding(0, 0, 0, ArcanosEspacios.Esp3)));
+            panel.Controls.Add(Etiqueta(p.Enunciado, Paleta.Fuente(ArcanosTipos.TituloSeccion), () => Paleta.Tinta, new Padding(0, 0, 0, ArcanosEspacios.Esp4)));
 
             for (int i = 0; i < p.Opciones.Count; i++)
             {
@@ -73,8 +75,6 @@ namespace CodeLock
                     Text = (i + 1) + "   " + p.Opciones[i],
                     TextAlign = ContentAlignment.MiddleLeft,
                     FlatStyle = FlatStyle.Flat,
-                    BackColor = Paleta.Superficie,
-                    ForeColor = Paleta.Tinta,
                     Width = Ancho,
                     Margin = new Padding(0, 0, 0, ArcanosEspacios.Esp2),
                     Padding = new Padding(ArcanosEspacios.Esp3, 6, ArcanosEspacios.Esp3, 6),
@@ -82,17 +82,22 @@ namespace CodeLock
                     UseMnemonic = false,
                     TabStop = true,
                 };
-                b.FlatAppearance.BorderColor = Paleta.BordeControl;
                 b.FlatAppearance.BorderSize = 1;
-                b.FlatAppearance.MouseOverBackColor = Paleta.SuperficieAlta;
+                Pintar(delegate
+                {
+                    b.BackColor = Paleta.Superficie;
+                    b.ForeColor = Paleta.Tinta;
+                    b.FlatAppearance.BorderColor = Paleta.BordeControl;
+                    b.FlatAppearance.MouseOverBackColor = Paleta.SuperficieAlta;
+                });
                 b.Height = Math.Max(ArcanosTamanos.ToqueMin, TextRenderer.MeasureText(b.Text, Font, new Size(Ancho - 40, 0), TextFormatFlags.WordBreak).Height + 18);
                 b.Click += delegate { Responder(indice); };
                 botones.Add(b);
                 panel.Controls.Add(b);
             }
 
-            lblResultado = Etiqueta("", Paleta.Fuente(ArcanosTipos.CuerpoFuerte), Paleta.AcentoTexto, new Padding(0, ArcanosEspacios.Esp2, 0, ArcanosEspacios.Esp1));
-            lblExplicacion = Etiqueta("", Font, Paleta.Tinta, new Padding(0, 0, 0, ArcanosEspacios.Esp2));
+            lblResultado = Etiqueta("", Paleta.Fuente(ArcanosTipos.CuerpoFuerte), () => Paleta.AcentoTexto, new Padding(0, ArcanosEspacios.Esp2, 0, ArcanosEspacios.Esp1));
+            lblExplicacion = Etiqueta("", Font, () => Paleta.Tinta, new Padding(0, 0, 0, ArcanosEspacios.Esp2));
             lblResultado.Visible = false;
             lblExplicacion.Visible = false;
             panel.Controls.Add(lblResultado);
@@ -101,7 +106,7 @@ namespace CodeLock
             // "De dónde sale": fuente + archivo, y botón para abrir la documentación.
             var fuente = p.Fuente.Length > 0 ? p.Fuente : "Sin fuente guardada";
             lblFuente = Etiqueta("De dónde sale:  " + fuente + "   ·   " + p.Archivo,
-                Paleta.Fuente(ArcanosTipos.Secundario), Paleta.TintaTenue, new Padding(0, 2, 0, ArcanosEspacios.Esp2));
+                Paleta.Fuente(ArcanosTipos.Secundario), () => Paleta.TintaTenue, new Padding(0, 2, 0, ArcanosEspacios.Esp2));
             lblFuente.Visible = false;
             panel.Controls.Add(lblFuente);
             btnDocumentacion = Boton(Enlaces.EsWeb(p.FuenteUrl) ? "Ver documentación  (D)" : "Buscar en la web  (D)", false);
@@ -117,8 +122,8 @@ namespace CodeLock
                 Width = Ancho,
                 MinimumSize = new Size(Ancho, 0),
                 Margin = new Padding(0, ArcanosEspacios.Esp2, 0, 0),
-                BackColor = Paleta.Fondo,
             };
+            Pintar(delegate { fila.BackColor = Paleta.Fondo; });
             btnCerrar = Boton("Cerrar  (Esc)", false);
             btnCerrar.Click += delegate { Close(); };
             btnOtra = Boton("Otra pregunta", true);
@@ -140,6 +145,32 @@ namespace CodeLock
 
             KeyDown += AlPresionarTecla;
             FormClosed += delegate { if (!respondida) Avisar(Resultado.Saltada); };
+            SystemEvents.UserPreferenceChanged += AlCambiarPreferencias;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            // SystemEvents es estático: sin esto, cada ventana cerrada quedaría en memoria.
+            if (disposing) SystemEvents.UserPreferenceChanged -= AlCambiarPreferencias;
+            base.Dispose(disposing);
+        }
+
+        void AlCambiarPreferencias(object sender, UserPreferenceChangedEventArgs e)
+        {
+            if (Paleta.Actualizar()) Repintar();
+        }
+
+        /// <summary>Aplica unos colores ahora y otra vez cada vez que cambie el tema.</summary>
+        void Pintar(Action pintura)
+        {
+            pintura();
+            pinturas.Add(pintura);
+        }
+
+        void Repintar()
+        {
+            foreach (var pintura in pinturas) pintura();
+            Invalidate(true);
         }
 
         /// <summary>Centra la ventana en la pantalla donde está el mouse.</summary>
@@ -192,15 +223,21 @@ namespace CodeLock
                 b.Cursor = Cursors.Default;
                 if (i == pregunta.Correcta)
                 {
-                    b.BackColor = Paleta.Primario;
-                    b.ForeColor = Paleta.SobrePrimario;
-                    b.FlatAppearance.BorderColor = Paleta.Primario;
+                    Pintar(delegate
+                    {
+                        b.BackColor = Paleta.Primario;
+                        b.ForeColor = Paleta.SobrePrimario;
+                        b.FlatAppearance.BorderColor = Paleta.Primario;
+                    });
                 }
                 else if (i == indice)
                 {
-                    b.BackColor = Paleta.ContenedorError;
-                    b.ForeColor = Paleta.SobreContenedorError;
-                    b.FlatAppearance.BorderColor = Paleta.Error;
+                    Pintar(delegate
+                    {
+                        b.BackColor = Paleta.ContenedorError;
+                        b.ForeColor = Paleta.SobreContenedorError;
+                        b.FlatAppearance.BorderColor = Paleta.Error;
+                    });
                 }
                 // Botones deshabilitados: Windows los pinta en gris; los repintamos con sus colores.
                 b.Paint += PintarBotonFijo;
@@ -208,7 +245,7 @@ namespace CodeLock
             }
             lblResultado.Text = noSe ? "No pasa nada: la respuesta es la " + (pregunta.Correcta + 1) + ". Volverá pronto."
                 : bien ? "✓  ¡Correcto!" : "✗  No era esa. La correcta: " + (pregunta.Correcta + 1) + ".";
-            lblResultado.ForeColor = noSe ? Paleta.AcentoTexto : bien ? Paleta.Exito : Paleta.Error;
+            Pintar(delegate { lblResultado.ForeColor = noSe ? Paleta.AcentoTexto : bien ? Paleta.Exito : Paleta.Error; });
             lblResultado.Visible = true;
             if (pregunta.Explicacion.Length > 0)
             {
@@ -260,19 +297,19 @@ namespace CodeLock
             if (h != null) h(r);
         }
 
-        Label Etiqueta(string texto, Font fuente, Color color, Padding margen)
+        Label Etiqueta(string texto, Font fuente, Func<Color> color, Padding margen)
         {
-            return new Label
+            var l = new Label
             {
                 Text = texto,
                 Font = fuente,
-                ForeColor = color,
-                BackColor = Paleta.Fondo,
                 AutoSize = true,
                 MaximumSize = new Size(Ancho, 0),
                 Margin = margen,
                 UseMnemonic = false,
             };
+            Pintar(delegate { l.ForeColor = color(); l.BackColor = Paleta.Fondo; });
+            return l;
         }
 
         Button Boton(string texto, bool principal)
@@ -283,13 +320,16 @@ namespace CodeLock
                 AutoSize = true,
                 FlatStyle = FlatStyle.Flat,
                 Font = Paleta.Fuente(ArcanosTipos.Etiqueta),
-                BackColor = principal ? Paleta.Primario : Paleta.Fondo,
-                ForeColor = principal ? Paleta.SobrePrimario : Paleta.AcentoTexto,
                 Padding = new Padding(ArcanosEspacios.Esp2, 4, ArcanosEspacios.Esp2, 4),
                 Margin = new Padding(ArcanosEspacios.Esp2, 0, 0, 0),
                 Cursor = Cursors.Hand,
             };
-            b.FlatAppearance.BorderColor = principal ? Paleta.Primario : Paleta.BordeControl;
+            Pintar(delegate
+            {
+                b.BackColor = principal ? Paleta.Primario : Paleta.Fondo;
+                b.ForeColor = principal ? Paleta.SobrePrimario : Paleta.AcentoTexto;
+                b.FlatAppearance.BorderColor = principal ? Paleta.Primario : Paleta.BordeControl;
+            });
             return b;
         }
     }
@@ -297,22 +337,32 @@ namespace CodeLock
     /// <summary>Colores de Arcanos UI según el tema de Windows (claro u oscuro) y letras con respaldo.</summary>
     static class Paleta
     {
-        public static readonly bool Oscuro = WindowsOscuro();
-        public static readonly Color Fondo = Oscuro ? ArcanosColores.Oscuro.Fondo : ArcanosColores.Claro.Fondo;
-        public static readonly Color Superficie = Oscuro ? ArcanosColores.Oscuro.Superficie : ArcanosColores.Claro.Superficie;
-        public static readonly Color SuperficieAlta = Oscuro ? ArcanosColores.Oscuro.SuperficieAlta : ArcanosColores.Claro.SuperficieAlta;
-        public static readonly Color BordeControl = Oscuro ? ArcanosColores.Oscuro.BordeControl : ArcanosColores.Claro.BordeControl;
-        public static readonly Color Tinta = Oscuro ? ArcanosColores.Oscuro.Tinta : ArcanosColores.Claro.Tinta;
-        public static readonly Color TintaTenue = Oscuro ? ArcanosColores.Oscuro.TintaTenue : ArcanosColores.Claro.TintaTenue;
-        public static readonly Color Primario = Oscuro ? ArcanosColores.Oscuro.Primario : ArcanosColores.Claro.Primario;
-        public static readonly Color SobrePrimario = Oscuro ? ArcanosColores.Oscuro.SobrePrimario : ArcanosColores.Claro.SobrePrimario;
-        public static readonly Color AcentoTexto = Oscuro ? ArcanosColores.Oscuro.AcentoTexto : ArcanosColores.Claro.AcentoTexto;
-        public static readonly Color ContenedorAcento = Oscuro ? ArcanosColores.Oscuro.ContenedorAcento : ArcanosColores.Claro.ContenedorAcento;
-        public static readonly Color SobreContenedorAcento = Oscuro ? ArcanosColores.Oscuro.SobreContenedorAcento : ArcanosColores.Claro.SobreContenedorAcento;
-        public static readonly Color ContenedorError = Oscuro ? ArcanosColores.Oscuro.ContenedorError : ArcanosColores.Claro.ContenedorError;
-        public static readonly Color SobreContenedorError = Oscuro ? ArcanosColores.Oscuro.SobreContenedorError : ArcanosColores.Claro.SobreContenedorError;
-        public static readonly Color Error = Oscuro ? ArcanosColores.Oscuro.Error : ArcanosColores.Claro.Error;
-        public static readonly Color Exito = Oscuro ? ArcanosColores.Oscuro.Exito : ArcanosColores.Claro.Exito;
+        public static bool Oscuro { get; private set; }
+
+        /// <summary>Vuelve a leer el tema de Windows. Devuelve true si cambió.</summary>
+        public static bool Actualizar()
+        {
+            bool ahora = WindowsOscuro();
+            if (ahora == Oscuro) return false;
+            Oscuro = ahora;
+            return true;
+        }
+
+        public static Color Fondo { get { return Oscuro ? ArcanosColores.Oscuro.Fondo : ArcanosColores.Claro.Fondo; } }
+        public static Color Superficie { get { return Oscuro ? ArcanosColores.Oscuro.Superficie : ArcanosColores.Claro.Superficie; } }
+        public static Color SuperficieAlta { get { return Oscuro ? ArcanosColores.Oscuro.SuperficieAlta : ArcanosColores.Claro.SuperficieAlta; } }
+        public static Color BordeControl { get { return Oscuro ? ArcanosColores.Oscuro.BordeControl : ArcanosColores.Claro.BordeControl; } }
+        public static Color Tinta { get { return Oscuro ? ArcanosColores.Oscuro.Tinta : ArcanosColores.Claro.Tinta; } }
+        public static Color TintaTenue { get { return Oscuro ? ArcanosColores.Oscuro.TintaTenue : ArcanosColores.Claro.TintaTenue; } }
+        public static Color Primario { get { return Oscuro ? ArcanosColores.Oscuro.Primario : ArcanosColores.Claro.Primario; } }
+        public static Color SobrePrimario { get { return Oscuro ? ArcanosColores.Oscuro.SobrePrimario : ArcanosColores.Claro.SobrePrimario; } }
+        public static Color AcentoTexto { get { return Oscuro ? ArcanosColores.Oscuro.AcentoTexto : ArcanosColores.Claro.AcentoTexto; } }
+        public static Color ContenedorAcento { get { return Oscuro ? ArcanosColores.Oscuro.ContenedorAcento : ArcanosColores.Claro.ContenedorAcento; } }
+        public static Color SobreContenedorAcento { get { return Oscuro ? ArcanosColores.Oscuro.SobreContenedorAcento : ArcanosColores.Claro.SobreContenedorAcento; } }
+        public static Color ContenedorError { get { return Oscuro ? ArcanosColores.Oscuro.ContenedorError : ArcanosColores.Claro.ContenedorError; } }
+        public static Color SobreContenedorError { get { return Oscuro ? ArcanosColores.Oscuro.SobreContenedorError : ArcanosColores.Claro.SobreContenedorError; } }
+        public static Color Error { get { return Oscuro ? ArcanosColores.Oscuro.Error : ArcanosColores.Claro.Error; } }
+        public static Color Exito { get { return Oscuro ? ArcanosColores.Oscuro.Exito : ArcanosColores.Claro.Exito; } }
 
         /// <summary>La letra del estilo; si su familia no está instalada (Windows 10 sin Segoe UI Variable), Segoe UI.</summary>
         public static Font Fuente(ArcanosEstilo estilo)

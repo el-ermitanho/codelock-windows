@@ -12,6 +12,7 @@ App hermana de [CodeLock para Android](https://github.com/el-ermitanho/codelock-
 - **Elige bien la pregunta**: primero las que nunca viste, repite más las que fallaste, no repite las últimas 10.
 - **Responde con el teclado**: `1`–`6` (o `A`–`F`) para elegir, `0` para **No sé**, `Esc` para cerrar o saltar, `Enter` para cerrar, `N` para otra, `D` para ver la documentación.
 - **No sé**: muestra la respuesta y la explicación sin bajar tu porcentaje de aciertos; la pregunta vuelve pronto, como una fallada.
+- **Claro u oscuro**: la ventana usa los colores de Arcanos UI y sigue el tema de Windows, sin reiniciar CodeLock.
 - **De dónde sale**: después de responder, la fuente de la pregunta (y de qué archivo `.json` salió) con el botón **Ver documentación**, que la abre en tu navegador. Si la pregunta no trae enlace, el botón es **Buscar en la web**.
 - Ícono del arcano **V · El Hierofante** (dos llaves cruzadas) junto al reloj, con menú: *Pregunta ahora* (o doble clic), *Frecuencia*, *Preguntar al desbloquear*, *Pausar 1 hora*, *Estadísticas*, *Abrir carpeta de preguntas*, *Recargar preguntas*, *Salir*.
 
@@ -83,7 +84,8 @@ Si cambias el código en `src\`, la próxima vez que abras CodeLock se vuelve a 
 | Archivo | Qué hace |
 |---|---|
 | `src/Core.cs` | Banco de preguntas (lectura y validación), selección con pesos, frecuencia, historial. Sin interfaz. |
-| `src/Ventana.cs` | La ventana de la pregunta (duotono azul noche + durazno). |
+| `src/Ventana.cs` | La ventana de la pregunta con Arcanos UI. Sigue el tema de Windows (claro u oscuro), también si cambia con la ventana abierta. |
+| `src/ArcanosColores.cs` | Colores, letras y medidas de Arcanos UI. Lo genera [arcanos-ui](https://github.com/el-ermitanho/arcanos-ui) (`salidas/windows`): no se edita a mano. |
 | `src/App.cs` | Ícono y menú, temporizador, aviso de desbloqueo, "no molestar", guardado. |
 | `src/Program.cs` | Punto de entrada del `.exe`. |
 | `tests/CoreTests.cs` | Pruebas del núcleo (251 comprobaciones). |
@@ -100,4 +102,4 @@ $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 
 ## Estado
 
-Primera versión (4 nov 2026). Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).
+Primera versión (4 nov 2026). Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. Desde el 20 dic 2026 la ventana usa Arcanos UI, en claro y oscuro. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).
