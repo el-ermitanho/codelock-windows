@@ -77,6 +77,31 @@ seguridad** y **Nivel 3 Equipo y entrega**. Cada pregunta cita su capítulo («G
 cero · Cap. 11 …») y, cuando aplica, enlaza la documentación oficial (Git, SemVer, Azure DevOps…).
 Es el mismo archivo que trae CodeLock para Android.
 
+### Bancos de la biblioteca «desde cero»
+
+Otros 15 libros de la biblioteca, cada uno en su archivo de `preguntas\`: 120 preguntas por libro
+(5 por capítulo, 24 capítulos), 1.800 en total. Cada libro trae tres temas, uno por nivel. Cada
+pregunta cita su capítulo («MySQL desde cero · Cap. 10 …») y, cuando aplica, enlaza la
+documentación oficial. Son los mismos archivos que trae CodeLock para Android.
+
+| Archivo | Libro | Niveles 1, 2 y 3 |
+| --- | --- | --- |
+| `angular-desde-cero.json` | Angular desde cero | Fundamentos · Aplicaciones reales · Profundización |
+| `aws-serverless-desde-cero.json` | AWS serverless desde cero | Fundamentos · Servicios y flujos · Operación y producción |
+| `ciberseguridad-aplicada-desde-cero.json` | Ciberseguridad desde cero | Fundamentos · Aplicaciones seguras · Sistemas y equipo |
+| `datos-sql-analitico-desde-cero.json` | Datos y SQL desde cero | Fundamentos · Análisis con SQL · Del dato al informe |
+| `devsecops-desde-cero.json` | DevSecOps desde cero | Fundamentos · Controles del pipeline · Entrega segura |
+| `gestion-agil-desde-cero.json` | Gestión ágil desde cero | Fundamentos · Planificar y priorizar · Métricas y equipo |
+| `ia-desarrolladores-desde-cero.json` | IA para desarrolladores desde cero | Fundamentos · Agentes y herramientas · Uso profesional |
+| `iac-desde-cero.json` | Infraestructura como código desde cero | Fundamentos · Ambientes y herramientas · Entrega segura |
+| `linux-powershell-desde-cero.json` | Linux y PowerShell desde cero | Fundamentos · Texto y scripts · Operación segura |
+| `mysql-desde-cero.json` | MySQL desde cero | Fundamentos · Consultas y transacciones · Producción |
+| `observabilidad-desde-cero.json` | Observabilidad desde cero | Fundamentos · Métricas, trazas y alarmas · Operación e incidentes |
+| `privacidad-cumplimiento-desde-cero.json` | Privacidad y cumplimiento desde cero | Fundamentos y ley · Controles técnicos · Programa y evidencia |
+| `redes-desde-cero.json` | Redes desde cero | Fundamentos · HTTP, TLS y servicios · Redes en la nube |
+| `sistemas-distribuidos-desde-cero.json` | Sistemas distribuidos desde cero | Fundamentos · Mensajes y resiliencia · Consistencia y evolución |
+| `typescript-nodejs-desde-cero.json` | TypeScript y Node.js desde cero | Fundamentos · Asincronía y datos · Calidad y producción |
+
 ## Dónde guarda las cosas
 
 | Qué | Dónde |
@@ -96,7 +121,7 @@ Si cambias el código en `src\`, la próxima vez que abras CodeLock se vuelve a 
 | `src/ArcanosColores.cs` | Colores, letras y medidas de Arcanos UI. Lo genera [arcanos-ui](https://github.com/el-ermitanho/arcanos-ui) (`salidas/windows`): no se edita a mano. |
 | `src/App.cs` | Ícono y menú, temporizador, aviso de desbloqueo, "no molestar", guardado. |
 | `src/Program.cs` | Punto de entrada del `.exe`. |
-| `tests/CoreTests.cs` | Pruebas del núcleo (251 comprobaciones). |
+| `tests/CoreTests.cs` | Pruebas del núcleo (315 comprobaciones). |
 | `CodeLock.ps1` | Compila si hace falta y abre el programa. |
 | `assets/codelock.ico` | Ícono del arcano V · El Hierofante (programa, bandeja, ventana y acceso directo). |
 
@@ -112,7 +137,7 @@ En GitHub, `.github/workflows/pruebas.yml` corre estas pruebas y compila la app 
 
 ## Estado
 
-**v1.1.0** (22 dic 2026). Primera versión: 4 nov 2026. Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. Desde el 20 dic 2026 la ventana usa Arcanos UI, en claro y oscuro. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros).
+**v1.1.0** (22 dic 2026). Primera versión: 4 nov 2026. Probada en Windows 11 (5 nov 2026): compila, pregunta por tiempo y al desbloquear, guarda el historial y arranca con Windows. Desde el 20 dic 2026 la ventana usa Arcanos UI, en claro y oscuro. En Linux con Mono: compila como C# 5 y las 251 pruebas del núcleo pasan (incluye los bancos de los dos libros). Con los 15 bancos de la biblioteca son 315, corridas en Windows 11 (23 dic 2026).
 
 ## Licencia
 
