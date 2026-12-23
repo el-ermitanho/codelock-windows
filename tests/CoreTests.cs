@@ -75,7 +75,34 @@ static class CoreTests
         Check(git.Select(p => p.Categoria).Distinct().Count() == 3, "el libro de Git tiene 3 niveles");
         Check(git.All(p => p.Fuente.StartsWith("Git en equipo desde cero · Cap. ")), "cada pregunta de Git cita su capítulo");
         Check(git.All(p => p.FuenteUrl == null || Enlaces.EsWeb(p.FuenteUrl)), "los enlaces del libro de Git son web");
-        Check(todas.Count == 398, "en total 398 preguntas: " + todas.Count);
+
+        // --- los otros 15 libros de la biblioteca «desde cero» ---
+        var biblioteca = new Dictionary<string, string> {
+            { "angular-desde-cero.json", "Angular desde cero" },
+            { "aws-serverless-desde-cero.json", "AWS serverless desde cero" },
+            { "ciberseguridad-aplicada-desde-cero.json", "Ciberseguridad desde cero" },
+            { "datos-sql-analitico-desde-cero.json", "Datos y SQL desde cero" },
+            { "devsecops-desde-cero.json", "DevSecOps desde cero" },
+            { "gestion-agil-desde-cero.json", "Gestión ágil desde cero" },
+            { "ia-desarrolladores-desde-cero.json", "IA para desarrolladores desde cero" },
+            { "iac-desde-cero.json", "Infraestructura como código desde cero" },
+            { "linux-powershell-desde-cero.json", "Linux y PowerShell desde cero" },
+            { "mysql-desde-cero.json", "MySQL desde cero" },
+            { "observabilidad-desde-cero.json", "Observabilidad desde cero" },
+            { "privacidad-cumplimiento-desde-cero.json", "Privacidad y cumplimiento desde cero" },
+            { "redes-desde-cero.json", "Redes desde cero" },
+            { "sistemas-distribuidos-desde-cero.json", "Sistemas distribuidos desde cero" },
+            { "typescript-nodejs-desde-cero.json", "TypeScript y Node.js desde cero" },
+        };
+        foreach (var par in biblioteca) {
+            string prefijo = par.Value + " · Cap. ";
+            var banco = todas.Where(p => p.Archivo == par.Key).ToList();
+            Check(banco.Count == 120, par.Key + " aporta 120 preguntas: " + banco.Count);
+            Check(banco.Select(p => p.Categoria).Distinct().Count() == 3, par.Key + " tiene 3 niveles");
+            Check(banco.All(p => p.Fuente.StartsWith(prefijo)), par.Key + ": cada pregunta cita su capítulo");
+            Check(banco.All(p => p.FuenteUrl == null || Enlaces.EsWeb(p.FuenteUrl)), par.Key + ": los enlaces son web");
+        }
+        Check(todas.Count == 2198, "en total 2198 preguntas: " + todas.Count);
 
         // duplicados entre archivos se ignoran
         var tmp = Path.Combine(Path.GetTempPath(), "codelock-test-" + Guid.NewGuid().ToString("N"));
