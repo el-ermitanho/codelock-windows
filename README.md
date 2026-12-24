@@ -102,6 +102,26 @@ documentación oficial. Son los mismos archivos que trae CodeLock para Android.
 | `sistemas-distribuidos-desde-cero.json` | Sistemas distribuidos desde cero | Fundamentos · Mensajes y resiliencia · Consistencia y evolución |
 | `typescript-nodejs-desde-cero.json` | TypeScript y Node.js desde cero | Fundamentos · Asincronía y datos · Calidad y producción |
 
+### Bancos de IA y guías prácticas
+
+Doce libros más de la biblioteca, un tema por libro y 5 preguntas por capítulo: 510 en total. Cada
+pregunta cita su capítulo. Son los mismos archivos que trae CodeLock para Android.
+
+| Archivo | Tema | Preguntas |
+| --- | --- | --- |
+| `agentes-mcp-intermedio.json` | Agentes y MCP: nivel intermedio | 50 |
+| `android-compose-practico.json` | Android con Kotlin y Compose: guía práctica | 40 |
+| `bedrock-aws-practico.json` | IA en AWS con Amazon Bedrock: guía práctica | 40 |
+| `diseno-sistemas-practico.json` | Diseño de sistemas: guía práctica | 40 |
+| `docker-practico.json` | Docker y contenedores: guía práctica | 40 |
+| `dotnet-practico.json` | C# y .NET actuales: guía práctica | 40 |
+| `ingles-entrevistas-practico.json` | Inglés técnico y entrevistas: guía práctica | 40 |
+| `modelos-locales-intermedio.json` | Modelos locales y en el celular: nivel intermedio | 50 |
+| `postgresql-practico.json` | PostgreSQL y búsqueda vectorial: guía práctica | 40 |
+| `python-ia-practico.json` | Python para backend e IA: guía práctica | 40 |
+| `rag-evaluacion-intermedio.json` | RAG y evaluación: nivel intermedio | 50 |
+| `terraform-kubernetes-practico.json` | Terraform y Kubernetes, lo esencial: guía práctica | 40 |
+
 ## Dónde guarda las cosas
 
 | Qué | Dónde |
@@ -121,7 +141,7 @@ Si cambias el código en `src\`, la próxima vez que abras CodeLock se vuelve a 
 | `src/ArcanosColores.cs` | Colores, letras y medidas de Arcanos UI. Lo genera [arcanos-ui](https://github.com/el-ermitanho/arcanos-ui) (`salidas/windows`): no se edita a mano. |
 | `src/App.cs` | Ícono y menú, temporizador, aviso de desbloqueo, "no molestar", guardado. |
 | `src/Program.cs` | Punto de entrada del `.exe`. |
-| `tests/CoreTests.cs` | Pruebas del núcleo (315 comprobaciones). |
+| `tests/CoreTests.cs` | Pruebas del núcleo (351 comprobaciones). |
 | `CodeLock.ps1` | Compila si hace falta y abre el programa. |
 | `assets/codelock.ico` | Ícono del arcano V · El Hierofante (programa, bandeja, ventana y acceso directo). |
 
