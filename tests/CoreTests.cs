@@ -102,7 +102,29 @@ static class CoreTests
             Check(banco.All(p => p.Fuente.StartsWith(prefijo)), par.Key + ": cada pregunta cita su capítulo");
             Check(banco.All(p => p.FuenteUrl == null || Enlaces.EsWeb(p.FuenteUrl)), par.Key + ": los enlaces son web");
         }
-        Check(todas.Count == 2198, "en total 2198 preguntas: " + todas.Count);
+        // --- libros intermedios de IA (50 preguntas) y prácticos (40), un tema por libro ---
+        var guias = new Dictionary<string, string> {
+            { "agentes-mcp-intermedio.json", "Agentes y MCP: nivel intermedio" },
+            { "android-compose-practico.json", "Android con Kotlin y Compose: guía práctica" },
+            { "bedrock-aws-practico.json", "IA en AWS con Amazon Bedrock: guía práctica" },
+            { "diseno-sistemas-practico.json", "Diseño de sistemas: guía práctica" },
+            { "docker-practico.json", "Docker y contenedores: guía práctica" },
+            { "dotnet-practico.json", "C# y .NET actuales: guía práctica" },
+            { "ingles-entrevistas-practico.json", "Inglés técnico y entrevistas: guía práctica" },
+            { "modelos-locales-intermedio.json", "Modelos locales y en el celular: nivel intermedio" },
+            { "postgresql-practico.json", "PostgreSQL y búsqueda vectorial: guía práctica" },
+            { "python-ia-practico.json", "Python para backend e IA: guía práctica" },
+            { "rag-evaluacion-intermedio.json", "RAG y evaluación: nivel intermedio" },
+            { "terraform-kubernetes-practico.json", "Terraform y Kubernetes, lo esencial: guía práctica" },
+        };
+        foreach (var par in guias) {
+            int esperadas = par.Key.EndsWith("-intermedio.json") ? 50 : 40;
+            var banco = todas.Where(p => p.Archivo == par.Key).ToList();
+            Check(banco.Count == esperadas, par.Key + " aporta " + esperadas + " preguntas: " + banco.Count);
+            Check(banco.Select(p => p.Categoria).Distinct().Count() == 1, par.Key + " tiene un tema");
+            Check(banco.All(p => p.Fuente.StartsWith(par.Value + " · Cap. ")), par.Key + ": cada pregunta cita su capítulo");
+        }
+        Check(todas.Count == 2708, "en total 2708 preguntas: " + todas.Count);
 
         // duplicados entre archivos se ignoran
         var tmp = Path.Combine(Path.GetTempPath(), "codelock-test-" + Guid.NewGuid().ToString("N"));
